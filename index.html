@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Human Edge: AI-Human Co-pilot 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    * { font-family: 'Kanit', sans-serif; }
+
+    :root {
+      --green:       #16a34a;
+      --green-mid:   #22c55e;
+      --green-light: #dcfce7;
+      --green-xlt:   #f0fdf4;
+      --slate:       #1e293b;
+      --slate-mid:   #334155;
+      --slate-light: #64748b;
+      --bg:          #f8fafc;
+      --border:      #e2e8f0;
+    }
+
+    html { scroll-behavior: smooth; }
+    body { background-color: var(--bg); color: var(--slate); overflow-x: hidden; }
+
+    /* Nav */
+    .nav-solid {
+      background: rgba(255,255,255,0.96);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 1px 12px rgba(0,0,0,0.07);
+    }
+
+    /* Hero */
+    .hero-bg {
+      background:
+        radial-gradient(ellipse 70% 55% at 50% -5%,  rgba(34,197,94,0.13) 0%, transparent 65%),
+        radial-gradient(ellipse 40% 35% at 88% 72%,  rgba(22,163,74,0.07) 0%, transparent 60%),
+        #f8fafc;
+    }
+    .grid-bg::before {
+      content: '';
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(22,163,74,0.055) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(22,163,74,0.055) 1px, transparent 1px);
+      background-size: 52px 52px;
+      pointer-events: none;
+    }
+
+    /* Gradient text */
+    .grad-text {
+      background: linear-gradient(135deg, #15803d 0%, #22c55e 60%, #16a34a 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Buttons */
+    .btn-primary {
+      background: linear-gradient(135deg, #16a34a, #15803d);
+      color: white;
+      font-weight: 700;
+      transition: all 0.28s;
+      box-shadow: 0 4px 18px rgba(22,163,74,0.3);
+    }
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+      box-shadow: 0 6px 28px rgba(22,163,74,0.45);
+      transform: translateY(-2px);
+    }
+    .btn-outline {
+      background: white;
+      color: var(--green);
+      border: 2px solid #16a34a;
+      font-weight: 700;
+      transition: all 0.28s;
+    }
+    .btn-outline:hover { background: var(--green-xlt); transform: translateY(-2px); }
+
+    .btn-line {
+      background: #06c755;
+      color: white;
+      font-weight: 700;
+      transition: all 0.28s;
+      box-shadow: 0 4px 14px rgba(6,199,85,0.3);
+    }
+    .btn-line:hover { background: #05b34b; transform: translateY(-2px); box-shadow: 0 6px 22px rgba(6,199,85,0.45); }
+
+    /* Sticky Line */
+    .sticky-line {
+      position: fixed;
+      bottom: 26px; right: 20px;
+      z-index: 999;
+      background: #06c755;
+      color: white;
+      border-radius: 50px;
+      padding: 13px 22px;
+      font-weight: 700;
+      font-size: 15px;
+      display: flex; align-items: center; gap: 8px;
+      box-shadow: 0 4px 20px rgba(6,199,85,0.45);
+      text-decoration: none;
+      transition: all 0.28s;
+      animation: pulse-line 3s infinite;
+    }
+    .sticky-line:hover { background: #05a847; transform: scale(1.05); }
+    @keyframes pulse-line {
+      0%,100% { box-shadow: 0 4px 20px rgba(6,199,85,0.45); }
+      50%      { box-shadow: 0 4px 32px rgba(6,199,85,0.7), 0 0 0 7px rgba(6,199,85,0.1); }
+    }
+
+    /* Cards */
+    .card-white {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      transition: border-color 0.28s, transform 0.28s, box-shadow 0.28s;
+    }
+    .card-white:hover {
+      border-color: #86efac;
+      transform: translateY(-4px);
+      box-shadow: 0 12px 36px rgba(22,163,74,0.12);
+    }
+
+    .pain-card {
+      background: white;
+      border: 1px solid #fecaca;
+      border-radius: 16px;
+      transition: border-color 0.28s, transform 0.28s, box-shadow 0.28s;
+    }
+    .pain-card:hover {
+      border-color: #f87171;
+      transform: translateY(-4px);
+      box-shadow: 0 10px 30px rgba(239,68,68,0.1);
+    }
+
+    .instructor-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      transition: all 0.3s;
+    }
+    .instructor-card:hover {
+      border-color: #86efac;
+      box-shadow: 0 12px 40px rgba(22,163,74,0.1);
+      transform: translateY(-5px);
+    }
+
+    /* Avatar */
+    .avatar-ring {
+      background: linear-gradient(135deg, #16a34a, #22c55e);
+      padding: 3px;
+      border-radius: 50%;
+      min-width: 96px; min-height: 96px;
+      width: 96px; height: 96px;
+      flex-shrink: 0;
+    }
+    .avatar-inner {
+      background: var(--green-xlt);
+      border-radius: 50%;
+      width: 100%; height: 100%;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    /* Badges & pills */
+    .module-badge {
+      background: var(--green-light);
+      color: #15803d;
+      border: 1px solid #86efac;
+      font-size: 0.75rem;
+      padding: 2px 12px;
+      border-radius: 100px;
+      font-weight: 600;
+    }
+    .tag-pill {
+      background: var(--green-xlt);
+      border: 1px solid #bbf7d0;
+      color: #15803d;
+      font-size: 0.75rem;
+      padding: 3px 10px;
+      border-radius: 100px;
+      display: inline-block;
+      font-weight: 500;
+    }
+    .section-label {
+      background: var(--green-light);
+      color: #15803d;
+      border: 1px solid #86efac;
+      font-size: 0.78rem;
+      padding: 4px 14px;
+      border-radius: 100px;
+      font-weight: 600;
+      display: inline-block;
+    }
+
+    /* Divider */
+    .section-divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #bbf7d0, transparent);
+    }
+
+    /* Fade in */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+    /* Float */
+    @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+    .float-anim { animation: float 4.2s ease-in-out infinite; }
+
+    /* Module number watermark */
+    .module-num {
+      font-size: 5.5rem;
+      font-weight: 900;
+      line-height: 1;
+      color: rgba(22,163,74,0.07);
+      position: absolute;
+      top: -8px; right: 14px;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .stat-num { font-size: 2.8rem; font-weight: 800; line-height: 1; }
+
+    /* Final CTA section */
+    .green-section {
+      background: linear-gradient(135deg, #14532d 0%, #15803d 40%, #16a34a 70%, #22c55e 100%);
+    }
+
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #86efac; border-radius: 3px; }
+
+    @media (max-width: 640px) { .stat-num { font-size: 2.1rem; } }
+  </style>
+</head>
+<body>
+
+<!-- STICKY LINE -->
+<a href="https://line.me/R/ti/p/@your-lineoa" target="_blank" class="sticky-line">
+  <i class="fa-brands fa-line text-xl"></i>
+  <span>ติดต่อสอบถาม</span>
+</a>
+
+<!-- NAVBAR -->
+<nav class="nav-solid fixed top-0 left-0 right-0 z-50">
+  <div class="max-w-6xl mx-auto px-5 py-3.5 flex items-center justify-between">
+    <a href="#" class="flex items-center gap-2.5">
+      <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-green-700 to-green-500 flex items-center justify-center shadow-sm">
+        <i class="fa-solid fa-microchip text-white text-base"></i>
+      </div>
+      <div>
+        <div class="text-slate-800 font-bold text-lg leading-none tracking-tight">The Human Edge</div>
+        <div class="text-green-600 text-[10px] font-semibold tracking-widest uppercase leading-none mt-0.5">AI-Human Co-pilot 2026</div>
+      </div>
+    </a>
+    <div class="hidden md:flex items-center gap-7 text-sm text-slate-500 font-medium">
+      <a href="#pain"        class="hover:text-green-600 transition-colors">ปัญหา</a>
+      <a href="#modules"     class="hover:text-green-600 transition-colors">หลักสูตร</a>
+      <a href="#instructors" class="hover:text-green-600 transition-colors">วิทยากร</a>
+    </div>
+    <a href="https://line.me/R/ti/p/@your-lineoa" target="_blank"
+       class="btn-line px-5 py-2.5 rounded-xl text-sm flex items-center gap-2">
+      <i class="fa-brands fa-line"></i>
+      <span>ติดต่อสอบถาม</span>
+    </a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero-bg grid-bg relative min-h-screen flex items-center pt-20 overflow-hidden">
+  <div class="absolute top-20 left-10 w-80 h-80 bg-green-300 rounded-full opacity-[0.07] blur-3xl pointer-events-none"></div>
+  <div class="absolute bottom-16 right-10 w-96 h-96 bg-green-200 rounded-full opacity-[0.09] blur-3xl pointer-events-none"></div>
+
+  <div class="max-w-6xl mx-auto px-5 py-20 relative z-10">
+    <div class="grid lg:grid-cols-2 gap-12 items-center">
+
+      <!-- Left -->
+      <div class="fade-in">
+        <div class="inline-flex items-center gap-2 bg-green-50 border border-green-200 rounded-full px-4 py-2 mb-6 shadow-sm">
+          <span class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></span>
+          <span class="text-green-700 text-sm font-semibold">Workshop สัมมนา 2026 · จำนวนจำกัด</span>
+        </div>
+
+        <h1 class="text-4xl md:text-5xl lg:text-[3.3rem] font-black text-slate-800 leading-[1.18] mb-4">
+          ทำงาน<span class="grad-text">น้อยลง</span><br/>
+          แต่ได้งาน<span class="grad-text">มากขึ้น</span><br/>
+          <span class="text-2xl md:text-3xl font-semibold text-slate-400">และปลอดภัยกว่าเดิม</span>
+        </h1>
+
+        <p class="text-slate-500 text-lg leading-relaxed mb-8 max-w-lg">
+          หลักสูตร <strong class="text-slate-700">AI-Human Co-pilot</strong> สำหรับคนทำงาน 
+          เรียนรู้ทำงานกับ AI อย่าง<span class="text-green-600 font-semibold">ชาญฉลาด ปลอดภัย</span> และ<span class="text-green-600 font-semibold">ได้ผลจริง</span>
+        </p>
+
+        <!-- Stats -->
+        <div class="flex flex-wrap gap-8 mb-10">
+          <div class="text-center">
+            <div class="stat-num grad-text font-black">4</div>
+            <div class="text-slate-400 text-xs font-semibold uppercase tracking-wide mt-1">Modules</div>
+          </div>
+          <div class="w-px bg-slate-200 hidden sm:block self-stretch"></div>
+          <div class="text-center">
+            <div class="stat-num grad-text font-black">1</div>
+            <div class="text-slate-400 text-xs font-semibold uppercase tracking-wide mt-1">วันเต็ม</div>
+          </div>
+          <div class="w-px bg-slate-200 hidden sm:block self-stretch"></div>
+          <div class="text-center">
+            <div class="stat-num grad-text font-black">2</div>
+            <div class="text-slate-400 text-xs font-semibold uppercase tracking-wide mt-1">ผู้เชี่ยวชาญ</div>
+          </div>
+        </div>
+
+        <!-- CTAs -->
+        <div class="flex flex-col sm:flex-row gap-4">
+          <a href="https://forms.gle/FUEoiabTinzq2Nfe7" target="_blank"
+             class="btn-primary px-8 py-4 rounded-xl text-lg inline-flex items-center justify-center gap-3">
+            <i class="fa-solid fa-rocket"></i>
+            <span>ลงทะเบียนรับสิทธิ์</span>
+            <i class="fa-solid fa-arrow-right text-sm opacity-80"></i>
+          </a>
+          <a href="#modules"
+             class="btn-outline px-8 py-4 rounded-xl text-lg inline-flex items-center justify-center gap-3">
+            <i class="fa-solid fa-book-open"></i>
+            <span>ดูหลักสูตร</span>
+          </a>
+        </div>
+
+        <!-- Tags -->
+        <div class="flex flex-wrap gap-2 mt-6">
+          <span class="tag-pill"><i class="fa-solid fa-shield-halved mr-1"></i>AI Security</span>
+          <span class="tag-pill"><i class="fa-solid fa-brain mr-1"></i>Prompt Engineering</span>
+          <span class="tag-pill"><i class="fa-solid fa-lightbulb mr-1"></i>Critical Thinking</span>
+          <span class="tag-pill"><i class="fa-solid fa-robot mr-1"></i>AI Mindset</span>
+        </div>
+      </div>
+
+      <!-- Right visual -->
+      <div class="relative flex justify-center items-center fade-in" style="transition-delay:0.2s; min-height:340px">
+        <div class="float-anim relative" style="width:300px;height:300px">
+          <!-- Outer ring -->
+          <div style="width:300px;height:300px;position:absolute;top:0;left:0;border-radius:50%;border:2px solid #bbf7d0;animation:spin 22s linear infinite"></div>
+          <!-- Mid ring -->
+          <div style="width:240px;height:240px;position:absolute;top:30px;left:30px;border-radius:50%;border:1px solid #dcfce7;animation:spin 16s linear infinite reverse"></div>
+          <!-- Center -->
+          <div style="width:170px;height:170px;position:absolute;top:65px;left:65px;border-radius:50%;background:white;border:2px solid #dcfce7;box-shadow:0 8px 32px rgba(22,163,74,0.14);display:flex;align-items:center;justify-content:center">
+            <div style="text-align:center">
+              <div style="width:52px;height:52px;margin:0 auto 10px;border-radius:14px;background:linear-gradient(135deg,#16a34a,#22c55e);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(22,163,74,0.35)">
+                <i class="fa-solid fa-microchip" style="color:white;font-size:22px"></i>
+              </div>
+              <div style="color:#1e293b;font-weight:700;font-size:15px;line-height:1.3">AI-Human<br/>Co-pilot</div>
+              <div style="color:#16a34a;font-size:13px;font-weight:700;margin-top:4px">2026</div>
+            </div>
+          </div>
+          <!-- Orbit dots -->
+          <div style="position:absolute;top:8px;left:50%;transform:translateX(-50%);width:14px;height:14px;background:#22c55e;border-radius:50%;box-shadow:0 0 8px rgba(34,197,94,0.5)"></div>
+          <div style="position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:10px;height:10px;background:#86efac;border-radius:50%"></div>
+          <div style="position:absolute;left:8px;top:50%;transform:translateY(-50%);width:10px;height:10px;background:#4ade80;border-radius:50%"></div>
+          <div style="position:absolute;right:8px;top:50%;transform:translateY(-50%);width:13px;height:13px;background:#16a34a;border-radius:50%;box-shadow:0 0 8px rgba(22,163,74,0.4)"></div>
+        </div>
+
+        <!-- Floating badges -->
+        <div class="card-white absolute px-4 py-3 text-sm shadow-md" style="top:10px;left:0">
+          <div class="flex items-center gap-2">
+            <i class="fa-solid fa-shield-halved text-green-600"></i>
+            <span class="text-slate-700 font-semibold">ข้อมูลปลอดภัย 100%</span>
+          </div>
+        </div>
+        <div class="card-white absolute px-4 py-3 text-sm shadow-md" style="bottom:30px;right:0">
+          <div class="flex items-center gap-2">
+            <i class="fa-solid fa-bolt text-green-500"></i>
+            <span class="text-slate-700 font-semibold">ประสิทธิภาพ 10×</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="absolute bottom-0 left-0 right-0 h-20 bg-gradient-to-t from-[#f8fafc] to-transparent pointer-events-none"></div>
+</section>
+
+<style>
+  @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+</style>
+
+<div class="section-divider"></div>
+
+<!-- PAIN POINTS -->
+<section id="pain" class="py-20 bg-white">
+  <div class="max-w-6xl mx-auto px-5">
+    <div class="text-center mb-14 fade-in">
+      <span class="section-label mb-4"><i class="fa-solid fa-triangle-exclamation mr-1 text-red-500"></i>ปัญหาที่คนทำงานเผชิญอยู่ทุกวัน</span>
+      <h2 class="text-3xl md:text-4xl font-black text-slate-800 mt-4">
+        คุณกำลังเจอ<span class="text-red-500">ความท้าทาย</span>เหล่านี้?
+      </h2>
+      <p class="text-slate-400 mt-3 max-w-xl mx-auto">ถ้าคุณรู้สึกแบบนี้ แปลว่าคุณมาถูกทางแล้ว</p>
+    </div>
+    <div class="grid md:grid-cols-3 gap-6">
+
+      <div class="pain-card p-7 fade-in">
+        <div class="w-14 h-14 rounded-2xl bg-red-50 border border-red-100 flex items-center justify-center mb-5">
+          <i class="fa-solid fa-fire text-red-500 text-2xl"></i>
+        </div>
+        <h3 class="text-slate-800 font-bold text-xl mb-3">งานท่วมหัว ไม่มีเวลาพอ</h3>
+        <p class="text-slate-500 leading-relaxed text-sm">งานเพิ่มทุกปี แต่เวลาเท่าเดิม คนรอบข้างเริ่มใช้ AI ช่วยงาน แต่คุณยังไม่รู้จะเริ่มตรงไหน รู้สึกตามไม่ทันและเครียดมากขึ้นทุกวัน</p>
+        <div class="mt-5 pt-4 border-t border-red-50 text-xs text-red-400 font-medium italic">
+          <i class="fa-solid fa-quote-left mr-1 opacity-60"></i>"ทำงานไม่ทัน แต่ก็ไม่กล้าหยุด"
+        </div>
+      </div>
+
+      <div class="pain-card p-7 fade-in" style="transition-delay:0.1s">
+        <div class="w-14 h-14 rounded-2xl bg-red-50 border border-red-100 flex items-center justify-center mb-5">
+          <i class="fa-solid fa-lock-open text-red-500 text-2xl"></i>
+        </div>
+        <h3 class="text-slate-800 font-bold text-xl mb-3">กลัวข้อมูลรั่วไหลเมื่อใช้ AI</h3>
+        <p class="text-slate-500 leading-relaxed text-sm">อยากใช้ AI ช่วยงาน แต่กลัวว่าข้อมูลลับขององค์กร ข้อมูลลูกค้า จะถูกนำไปเทรนหรือรั่วออกสู่สาธารณะโดยไม่รู้ตัว</p>
+        <div class="mt-5 pt-4 border-t border-red-50 text-xs text-red-400 font-medium italic">
+          <i class="fa-solid fa-quote-left mr-1 opacity-60"></i>"จะใช้ก็กลัว ไม่ใช้ก็ตามไม่ทัน"
+        </div>
+      </div>
+
+      <div class="pain-card p-7 fade-in" style="transition-delay:0.2s">
+        <div class="w-14 h-14 rounded-2xl bg-red-50 border border-red-100 flex items-center justify-center mb-5">
+          <i class="fa-solid fa-robot text-red-500 text-2xl"></i>
+        </div>
+        <h3 class="text-slate-800 font-bold text-xl mb-3">AI ให้ข้อมูลผิด แต่ดูน่าเชื่อ</h3>
+        <p class="text-slate-500 leading-relaxed text-sm">AI ตอบอย่างมั่นใจมาก แต่บางทีผิดหมดเลย (AI Hallucination) และคุณไม่รู้ว่าจะตรวจสอบความถูกต้องอย่างไรก่อนนำไปใช้จริง</p>
+        <div class="mt-5 pt-4 border-t border-red-50 text-xs text-red-400 font-medium italic">
+          <i class="fa-solid fa-quote-left mr-1 opacity-60"></i>"เชื่อ AI ผิด งานพัง อายทั้งออฟฟิศ"
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-14 text-center fade-in">
+      <div class="inline-block bg-green-50 border border-green-200 rounded-2xl px-8 py-6 max-w-2xl shadow-sm">
+        <i class="fa-solid fa-arrow-down text-green-600 text-xl mb-3 block animate-bounce"></i>
+        <p class="text-slate-700 text-xl font-bold">หลักสูตรนี้ออกแบบมาเพื่อแก้ปัญหาเหล่านี้<br/><span class="grad-text">โดยเฉพาะ</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- MODULES -->
+<section id="modules" class="py-20" style="background:#f8fafc">
+  <div class="max-w-6xl mx-auto px-5">
+    <div class="text-center mb-14 fade-in">
+      <span class="section-label mb-4"><i class="fa-solid fa-book-open mr-1"></i>เนื้อหาหลักสูตร</span>
+      <h2 class="text-3xl md:text-4xl font-black text-slate-800 mt-4">
+        4 Modules <span class="grad-text">เปลี่ยนวิธีทำงาน</span>
+      </h2>
+      <p class="text-slate-400 mt-3 max-w-xl mx-auto">จากทฤษฎีสู่การลงมือทำจริง ครบในวันเดียว</p>
+    </div>
+    <div class="grid md:grid-cols-2 gap-6">
+
+      <div class="card-white p-8 relative overflow-hidden fade-in">
+        <span class="module-num">01</span>
+        <div class="flex items-start gap-5">
+          <div class="w-14 h-14 rounded-2xl bg-green-50 border border-green-200 flex items-center justify-center flex-shrink-0">
+            <i class="fa-solid fa-brain text-green-600 text-2xl"></i>
+          </div>
+          <div class="flex-1">
+            <span class="module-badge mb-3 inline-block">Module 1</span>
+            <h3 class="text-slate-800 font-bold text-xl mb-3">AI-Human Mindset</h3>
+            <p class="text-slate-500 text-sm leading-relaxed mb-4">ปรับ Mindset ให้พร้อมทำงานกับ AI ในฐานะ Co-pilot ไม่ใช่แค่ Tool เรียนรู้ว่างานไหน AI ทำได้ดีกว่า และมนุษย์มีจุดแข็งอะไรที่ AI ยังสู้ไม่ได้</p>
+            <div class="flex flex-wrap gap-2">
+              <span class="tag-pill">Human vs AI Strengths</span>
+              <span class="tag-pill">Future of Work</span>
+              <span class="tag-pill">Co-pilot Framework</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-white p-8 relative overflow-hidden fade-in" style="transition-delay:0.1s">
+        <span class="module-num">02</span>
+        <div class="flex items-start gap-5">
+          <div class="w-14 h-14 rounded-2xl bg-green-50 border border-green-200 flex items-center justify-center flex-shrink-0">
+            <i class="fa-solid fa-magnifying-glass text-green-600 text-2xl"></i>
+          </div>
+          <div class="flex-1">
+            <span class="module-badge mb-3 inline-block">Module 2</span>
+            <h3 class="text-slate-800 font-bold text-xl mb-3">Critical Thinking <span class="text-green-600">(ป้องกัน AI มโน)</span></h3>
+            <p class="text-slate-500 text-sm leading-relaxed mb-4">เรียนรู้วิธีตรวจสอบผลลัพธ์จาก AI อย่างเป็นระบบ ป้องกัน AI Hallucination ก่อนนำข้อมูลไปใช้งานจริงในองค์กร</p>
+            <div class="flex flex-wrap gap-2">
+              <span class="tag-pill">AI Hallucination</span>
+              <span class="tag-pill">Fact Checking</span>
+              <span class="tag-pill">Verification Framework</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-white p-8 relative overflow-hidden fade-in" style="transition-delay:0.15s">
+        <span class="module-num">03</span>
+        <div class="flex items-start gap-5">
+          <div class="w-14 h-14 rounded-2xl bg-green-50 border border-green-200 flex items-center justify-center flex-shrink-0">
+            <i class="fa-solid fa-wand-magic-sparkles text-green-600 text-2xl"></i>
+          </div>
+          <div class="flex-1">
+            <span class="module-badge mb-3 inline-block">Module 3</span>
+            <h3 class="text-slate-800 font-bold text-xl mb-3">Master Prompting <span class="text-green-600">(Role-Goal-Constraint)</span></h3>
+            <p class="text-slate-500 text-sm leading-relaxed mb-4">เทคนิค Prompt Engineering แบบมืออาชีพ ด้วย Framework Role-Goal-Constraint ใช้ได้จริงกับทุก AI Tool ทั้ง ChatGPT, Claude, Gemini</p>
+            <div class="flex flex-wrap gap-2">
+              <span class="tag-pill">Prompt Engineering</span>
+              <span class="tag-pill">Role-Goal-Constraint</span>
+              <span class="tag-pill">Hands-on Workshop</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-white p-8 relative overflow-hidden fade-in" style="transition-delay:0.2s">
+        <span class="module-num">04</span>
+        <div class="flex items-start gap-5">
+          <div class="w-14 h-14 rounded-2xl bg-green-50 border border-green-200 flex items-center justify-center flex-shrink-0">
+            <i class="fa-solid fa-shield-halved text-green-600 text-2xl"></i>
+          </div>
+          <div class="flex-1">
+            <span class="module-badge mb-3 inline-block">Module 4</span>
+            <h3 class="text-slate-800 font-bold text-xl mb-3">AI Security 101</h3>
+            <p class="text-slate-500 text-sm leading-relaxed mb-4">รู้ทันภัย AI ที่คนทำงานต้องระวัง ทั้ง Data Privacy, Prompt Injection, Deepfake และวิธีใช้ AI อย่างปลอดภัยในองค์กร</p>
+            <div class="flex flex-wrap gap-2">
+              <span class="tag-pill">Data Privacy</span>
+              <span class="tag-pill">Prompt Injection</span>
+              <span class="tag-pill">Deepfake Awareness</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- INSTRUCTORS -->
+<section id="instructors" class="py-20 bg-white">
+  <div class="max-w-6xl mx-auto px-5">
+    <div class="text-center mb-14 fade-in">
+      <span class="section-label mb-4"><i class="fa-solid fa-chalkboard-user mr-1"></i>วิทยากร</span>
+      <h2 class="text-3xl md:text-4xl font-black text-slate-800 mt-4">
+        เรียนรู้จาก<span class="grad-text">ผู้เชี่ยวชาญตัวจริง</span>
+      </h2>
+      <p class="text-slate-400 mt-3">ประสบการณ์จริงจากสนามจริง ไม่ใช่แค่ทฤษฎี</p>
+    </div>
+    <div class="grid md:grid-cols-2 gap-8">
+
+      <div class="instructor-card p-8 fade-in">
+        <div class="flex items-start gap-6">
+          <div class="avatar-ring">
+            <div class="avatar-inner">
+              <i class="fa-solid fa-user-shield text-green-600 text-4xl"></i>
+            </div>
+          </div>
+          <div class="flex-1">
+            <div class="flex flex-wrap items-center gap-2 mb-2">
+              <h3 class="text-slate-800 font-bold text-xl">ดร. ธนานพ ทองถาวร</h3>
+              <span class="bg-green-50 text-green-700 text-xs px-2.5 py-0.5 rounded-full border border-green-200 font-semibold">IT Security Expert</span>
+            </div>
+            <p class="text-slate-500 text-sm mb-4 leading-relaxed">
+              ผู้เชี่ยวชาญด้าน IT Security และ AI Risk Management ระดับองค์กร มีประสบการณ์กว่า 15 ปี ในการป้องกันภัยคุกคามทางไซเบอร์และให้คำปรึกษาด้านความปลอดภัยในการใช้ AI สำหรับองค์กรชั้นนำ
+            </p>
+            <div class="flex flex-wrap gap-2">
+              <span class="tag-pill"><i class="fa-solid fa-certificate mr-1"></i>CISSP Certified</span>
+              <span class="tag-pill"><i class="fa-solid fa-building mr-1"></i>Enterprise AI Security</span>
+              <span class="tag-pill"><i class="fa-solid fa-graduation-cap mr-1"></i>ปริญญาเอก IT</span>
+            </div>
+          </div>
+        </div>
+        <div class="mt-6 pt-5 border-t border-slate-100 grid grid-cols-3 gap-4">
+          <div class="text-center">
+            <div class="text-green-600 font-bold text-2xl">15+</div>
+            <div class="text-slate-400 text-xs mt-0.5">ปีประสบการณ์</div>
+          </div>
+          <div class="text-center">
+            <div class="text-green-600 font-bold text-2xl">50+</div>
+            <div class="text-slate-400 text-xs mt-0.5">องค์กรที่ปรึกษา</div>
+          </div>
+          <div class="text-center">
+            <div class="text-green-600 font-bold text-2xl">3</div>
+            <div class="text-slate-400 text-xs mt-0.5">ใบรับรองระดับโลก</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="instructor-card p-8 fade-in" style="transition-delay:0.15s">
+        <div class="flex items-start gap-6">
+          <div class="avatar-ring">
+            <div class="avatar-inner">
+              <i class="fa-solid fa-trophy text-green-600 text-4xl"></i>
+            </div>
+          </div>
+          <div class="flex-1">
+            <div class="flex flex-wrap items-center gap-2 mb-2">
+              <h3 class="text-slate-800 font-bold text-xl">คุณชญานนท์ สุภากิจ</h3>
+              <span class="bg-green-50 text-green-700 text-xs px-2.5 py-0.5 rounded-full border border-green-200 font-semibold">World Award Winner</span>
+            </div>
+            <p class="text-slate-500 text-sm mb-4 leading-relaxed">
+              ผู้ได้รับรางวัลระดับโลกจาก <strong class="text-slate-700">Huawei ICT Competition</strong> และผู้เชี่ยวชาญด้าน AI Tools &amp; Automation ที่ช่วยองค์กรเพิ่มประสิทธิภาพด้วย AI Workflow มาแล้วกว่า 100 แห่ง
+            </p>
+            <div class="flex flex-wrap gap-2">
+              <span class="tag-pill"><i class="fa-solid fa-medal mr-1"></i>Huawei ICT World Award</span>
+              <span class="tag-pill"><i class="fa-solid fa-gears mr-1"></i>AI Automation</span>
+              <span class="tag-pill"><i class="fa-solid fa-chart-line mr-1"></i>Productivity Expert</span>
+            </div>
+          </div>
+        </div>
+        <div class="mt-6 pt-5 border-t border-slate-100 grid grid-cols-3 gap-4">
+          <div class="text-center">
+            <div class="text-green-600 font-bold text-2xl">100+</div>
+            <div class="text-slate-400 text-xs mt-0.5">องค์กรที่ช่วย</div>
+          </div>
+          <div class="text-center">
+            <div class="text-green-600 font-bold text-2xl">10×</div>
+            <div class="text-slate-400 text-xs mt-0.5">Productivity</div>
+          </div>
+          <div class="text-center">
+            <div class="text-green-600 font-bold text-2xl">1</div>
+            <div class="text-slate-400 text-xs mt-0.5">รางวัลโลก Huawei</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- FINAL CTA -->
+<section class="py-24 green-section relative overflow-hidden">
+  <div class="absolute -top-24 -right-24 w-80 h-80 bg-white rounded-full opacity-[0.05] pointer-events-none"></div>
+  <div class="absolute -bottom-20 -left-20 w-72 h-72 bg-white rounded-full opacity-[0.05] pointer-events-none"></div>
+
+  <div class="max-w-3xl mx-auto px-5 text-center relative z-10">
+    <div class="fade-in">
+      <div class="inline-flex items-center gap-2 bg-white/15 border border-white/30 rounded-full px-5 py-2.5 mb-8">
+        <span class="w-2 h-2 bg-yellow-300 rounded-full animate-pulse"></span>
+        <span class="text-white text-sm font-semibold">⚠ ที่นั่งจำนวนจำกัด · รีบสำรองก่อนเต็ม</span>
+      </div>
+
+      <h2 class="text-4xl md:text-5xl font-black text-white mb-5 leading-tight">
+        พร้อมเป็น <em class="not-italic text-yellow-200">Human Edge</em><br/>
+        ในยุค AI หรือยัง?
+      </h2>
+      <p class="text-green-100 text-lg mb-10 max-w-xl mx-auto leading-relaxed">
+        ลงทะเบียนวันนี้ รับสิทธิ์เข้าร่วม Workshop พร้อม<br/>
+        <span class="text-white font-bold">Workbook PDF</span> และ <span class="text-white font-bold">Prompt Template Pack</span> ฟรี!
+      </p>
+
+      <div class="flex flex-col sm:flex-row gap-5 justify-center items-center mb-10">
+        <a href="https://forms.gle/your-google-form" target="_blank"
+           class="bg-white text-green-700 font-bold px-10 py-5 rounded-2xl text-xl inline-flex items-center gap-3 w-full sm:w-auto justify-center shadow-xl hover:bg-green-50 transition-all hover:-translate-y-1">
+          <i class="fa-solid fa-rocket text-green-600"></i>
+          <span>ลงทะเบียนรับสิทธิ์</span>
+          <i class="fa-solid fa-arrow-right text-sm text-green-500"></i>
+        </a>
+        <a href="https://line.me/R/ti/p/@your-lineoa" target="_blank"
+           class="bg-[#06c755] text-white font-bold px-8 py-5 rounded-2xl text-xl inline-flex items-center gap-3 w-full sm:w-auto justify-center shadow-xl hover:bg-[#05b34b] transition-all hover:-translate-y-1">
+          <i class="fa-brands fa-line text-2xl"></i>
+          <span>สอบถามผ่าน Line OA</span>
+        </a>
+      </div>
+
+      <div class="flex flex-wrap justify-center gap-6 text-green-100 text-sm">
+        <span class="flex items-center gap-2"><i class="fa-solid fa-check-circle text-yellow-200"></i>ไม่มีค่าใช้จ่ายซ่อนเร้น</span>
+        <span class="flex items-center gap-2"><i class="fa-solid fa-check-circle text-yellow-200"></i>Certificate of Completion</span>
+        <span class="flex items-center gap-2"><i class="fa-solid fa-check-circle text-yellow-200"></i>จำกัดไม่เกิน 30 คน</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="border-t border-slate-200 py-8 bg-white">
+  <div class="max-w-6xl mx-auto px-5 flex flex-col md:flex-row items-center justify-between gap-4">
+    <div class="flex items-center gap-2.5">
+      <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-green-700 to-green-500 flex items-center justify-center">
+        <i class="fa-solid fa-microchip text-white text-sm"></i>
+      </div>
+      <span class="text-slate-500 text-sm font-medium">The Human Edge: AI-Human Co-pilot 2026</span>
+    </div>
+    <div class="text-slate-400 text-xs text-center">
+      © 2026 The Human Edge · สงวนลิขสิทธิ์ · ออกแบบเพื่อคนทำงาน Gen Y &amp; Gen X
+    </div>
+    <a href="https://line.me/R/ti/p/@your-lineoa" target="_blank"
+       class="text-slate-400 hover:text-green-600 transition-colors text-sm flex items-center gap-2 font-medium">
+      <i class="fa-brands fa-line"></i> Line OA
+    </a>
+  </div>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('nav a[href^="#"]');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(sec => { if (window.scrollY >= sec.offsetTop - 100) current = sec.getAttribute('id'); });
+    navLinks.forEach(link => {
+      link.classList.toggle('text-green-600', link.getAttribute('href') === '#' + current);
+    });
+  });
+</script>
+</body>
+</html>
